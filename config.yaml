@@ -1,0 +1,27 @@
+# ── Input / output ────────────────────────────────────────────────────────────
+sample_dir: "/path/to/fastq"          # directory containing paired FASTQ files (*_R1*/_R2*)
+output_dir: "/path/to/output"
+
+exclude_samples: []                   # sample IDs to skip (matched as prefix or exact)
+  # - SAMPLE_ID_1
+  # - SAMPLE_ID_2
+
+# ── Species (AMRFinderPlus) ────────────────────────────────────────────────────
+# Set to an AMRFinderPlus organism name for species-specific AMR detection.
+# Leave blank (or remove) to run without -O (species-agnostic).
+# Valid names: run `amrfinder -l` on the cluster to see the full list.
+# Examples: Enterococcus_faecalis, Enterococcus_faecium, Staphylococcus_aureus,
+#           Pseudomonas_aeruginosa, Klebsiella_pneumoniae, Escherichia
+species: ""
+
+# ── Tool resources ─────────────────────────────────────────────────────────────
+bbduk_adapters: "bbduk_adapters.fasta"
+kraken_db:      "/path/to/kraken2_db"
+
+# ── Thresholds (optional — defaults shown) ────────────────────────────────────
+resfinder_mincov: 60
+resfinder_minid:  90
+vfdb_mincov:      60
+vfdb_minid:       80
+plasmidfinder_mincov: 60
+plasmidfinder_minid:  80
